@@ -1,0 +1,386 @@
+/* ==========================================
+   1. WARNA
+   Ganti warna cukup di sini saja.
+   ========================================== */
+:root {
+  /* Warna coklat utama */
+  --espresso: #2a1a11;   /* coklat paling gelap */
+  --tanah:    #5b3a24;   /* coklat tua */
+  --soga:     #8a5a34;   /* coklat sedang */
+  --karamel:  #b9824f;   /* coklat terang */
+
+  /* Latar dan teks (mode terang) */
+  --bg:      #f4e9d6;    /* latar halaman */
+  --surface: #ecdcc0;    /* latar bagian daftar situs */
+  --ink:     #2a1a11;    /* warna teks */
+  --muted:   #6a4a33;    /* teks yang lebih pudar */
+  --line:    #c9ac85;    /* garis pemisah */
+
+  /* Teks di atas latar coklat gelap */
+  --teks-terang:  #f4e9d6;   /* judul dan tombol di hero */
+  --teks-hero:    #e3cfae;   /* paragraf di hero */
+  --teks-rute:    #d9c2a0;   /* paragraf di bagian rute */
+
+  /* Footer */
+  --footer-bg:    #1a0f09;
+  --footer-teks:  #bfa27c;
+}
+
+/* Mode gelap: dipakai otomatis kalau komputer diatur ke dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #24160e;
+    --surface: #33200f;
+    --ink:     #f0e1c8;
+    --muted:   #c9ac85;
+    --line:    #5b3a24;
+  }
+}
+
+
+/* ==========================================
+   2. PENGATURAN DASAR
+   ========================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 Karla, Georgia, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Fraunces, Georgia, serif;
+  margin: 0;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+/* Bingkai saat tombol dipilih dengan keyboard */
+:focus-visible {
+  outline: 3px solid var(--karamel);
+  outline-offset: 3px;
+}
+
+/* Bagian-bagian halaman */
+section {
+  padding: 72px 24px;
+}
+
+/* Pembatas lebar isi supaya tidak terlalu melebar */
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+   3. HERO (bagian paling atas)
+   ========================================== */
+.hero {
+  background: linear-gradient(180deg, var(--espresso), var(--tanah));
+  color: var(--teks-terang);
+  padding: 72px 24px 0;
+  overflow: hidden;
+}
+
+.hero-in {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-weight: 900;
+  font-size: clamp(2.8rem, 9vw, 6.4rem);
+  letter-spacing: -0.02em;
+  max-width: 11ch;
+}
+
+.hero p {
+  max-width: 46ch;
+  font-size: 1.15rem;
+  color: var(--teks-hero);
+  margin: 22px 0 0;
+}
+
+/* Dua tombol di hero */
+.hero nav {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero nav a {
+  background: var(--karamel);
+  color: var(--espresso);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Tombol kedua (yang hanya bergaris) */
+.hero nav a.alt {
+  background: transparent;
+  color: var(--teks-terang);
+  border: 1.5px solid var(--karamel);
+}
+
+/* Gambar siluet candi */
+.candi {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin: 34px auto 0;
+}
+
+
+/* ==========================================
+   4. PENGANTAR + ANGKA STATISTIK
+   ========================================== */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* dua kolom */
+  gap: 40px;
+  align-items: start;
+}
+
+.intro h2,
+.sites h2,
+.rute h2 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.intro p {
+  margin: 0 0 1em;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.stats b {
+  display: block;
+  font: 900 2.4rem Fraunces, serif;
+  color: var(--soga);
+}
+
+.stats span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+
+/* ==========================================
+   5. DAFTAR SITUS
+   ========================================== */
+.sites {
+  background: var(--surface);
+}
+
+/* Tombol filter (Semua, Candi, Islam, ...) */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0 32px;
+}
+
+.filters button {
+  font: 600 0.95rem Karla, sans-serif;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--soga);
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Tombol filter yang sedang dipilih */
+.filters button[aria-pressed="true"] {
+  background: var(--tanah);
+  color: var(--teks-terang);
+  border-color: var(--tanah);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--tanah);
+}
+
+/* Satu baris situs: tahun | teks | foto */
+.site {
+  display: grid;
+  grid-template-columns: 150px 1fr 280px;
+  gap: 28px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Kolom tahun */
+.era {
+  font: 900 1.7rem/1.1 Fraunces, serif;
+  color: var(--soga);
+}
+
+.era small {
+  display: block;
+  font: 400 0.85rem Karla, sans-serif;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Kolom teks */
+.site h3 {
+  font-size: 1.6rem;
+}
+
+.where {
+  color: var(--soga);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 4px 0 10px;
+}
+
+.site p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+/* Label kecil (kategori / UNESCO) */
+.tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  background: var(--tanah);
+  color: var(--teks-terang);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+
+.unesco {
+  background: var(--karamel);
+  color: var(--espresso);
+}
+
+/* Kolom foto */
+.foto {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--tanah);
+  border: 3px solid var(--tanah);
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.28) saturate(0.95);   /* sedikit warna coklat di foto */
+}
+
+
+/* ==========================================
+   6. USULAN RUTE
+   ========================================== */
+.rute {
+  background: var(--espresso);
+  color: var(--teks-terang);
+}
+
+.rute h2 {
+  margin-bottom: 12px;
+}
+
+.rute p.lead {
+  max-width: 56ch;
+  color: var(--teks-rute);
+  margin: 0 0 32px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* tiga kolom */
+  gap: 20px;
+}
+
+.day {
+  border-left: 3px solid var(--karamel);
+  padding: 4px 0 4px 18px;
+}
+
+.day h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.day p {
+  margin: 0;
+  font-size: 0.97rem;
+  color: var(--teks-rute);
+}
+
+
+/* ==========================================
+   7. FOOTER
+   ========================================== */
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-teks);
+  padding: 34px 24px;
+  font-size: 0.9rem;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+/* ==========================================
+   8. TAMPILAN HP (layar sempit)
+   ========================================== */
+@media (max-width: 760px) {
+  section {
+    padding: 52px 20px;
+  }
+
+  /* Kolom jadi satu, ditumpuk ke bawah */
+  .intro,
+  .days {
+    grid-template-columns: 1fr;
+  }
+
+  .site {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Foto pindah ke atas teks */
+  .foto {
+    order: -1;
+  }
+}
